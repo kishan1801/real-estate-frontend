@@ -1,0 +1,219 @@
+/* form.css - styles for Add Property / forms and stepper */
+
+/* theme variables */
+:root{
+  --bg-mint: #eaf9f4;        /* sidebar mint */
+  --card-bg: #ffffff;
+  --glass: rgba(255,255,255,0.9);
+  --muted: #9aa6ad;
+  --accent: #4ea8ff;         /* primary accent (blue) */
+  --accent-2: #6f7ff8;       /* secondary blue */
+  --pill: #e7f6ff;
+  --shadow-1: 0 6px 18px rgba(27,40,60,0.06);
+  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --textarea-height: 88px;
+  --max-width: 980px;
+}
+
+/* container card used on many pages */
+.card-glass{
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-1);
+  max-width: var(--max-width);
+  margin: 18px auto 40px;
+  border: 1px solid rgba(18,40,40,0.03);
+}
+
+/* top area when opening Add Property */
+.add-property-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom: 12px;
+}
+
+/* stepper */
+.form-stepper{
+  display:flex;
+  gap: 14px;
+  align-items:center;
+  padding: 12px 6px;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, rgba(245,248,250,1), rgba(250,251,252,1));
+  border-radius: 999px;
+  padding-left: 18px;
+}
+
+.form-stepper .step{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight:600;
+  font-size: 14px;
+}
+
+.form-stepper .step .num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background: #ffffff;
+  color: var(--muted);
+  box-shadow: 0 6px 16px rgba(27,40,60,0.06);
+  font-weight:700;
+}
+
+.form-stepper .step.active{
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+}
+
+.form-stepper .step.active .num{
+  background: rgba(255,255,255,0.18);
+  color: white;
+  box-shadow: none;
+}
+
+/* responsive form grid */
+.form-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-grid > .full {
+  grid-column: 1 / -1;
+}
+
+/* small screens */
+@media (max-width: 880px){
+  .form-grid{ grid-template-columns: 1fr; }
+  .form-stepper{ overflow:auto; gap:10px; padding:10px; }
+}
+
+/* labels & inputs (overrides for bootstrap classes) */
+.form-label{
+  display:block;
+  font-size:13px;
+  color:#374166;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.form-control,
+.form-select,
+textarea.form-control{
+  width:100%;
+  display:block;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(20,30,40,0.06);
+  background: #ffffff;
+  font-size: 14px;
+  color: #122028;
+  box-shadow: none;
+  transition: box-shadow .15s ease, border-color .15s ease;
+  outline: none;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea.form-control:focus{
+  border-color: rgba(78,168,255,0.9);
+  box-shadow: 0 6px 20px rgba(78,168,255,0.06);
+}
+
+textarea.form-control{
+  min-height: var(--textarea-height);
+  resize: vertical;
+}
+
+/* form action buttons */
+.form-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn{
+  cursor:pointer;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 26px;
+  font-weight:700;
+  font-size:14px;
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+
+/* cancel / neutral */
+.btn-cancel{
+  background: #e9f4ff;
+  color: #3b6ea8;
+  box-shadow: 0 6px 16px rgba(27,40,60,0.04);
+  border: 1px solid rgba(27,40,60,0.03);
+}
+
+/* primary save */
+.btn-save{
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(79,121,225,0.18);
+}
+
+/* small helper in-step navigation (buttons inside grid if needed) */
+.btn-small{
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* primary action used by header (reused) */
+.btn-brand{
+  background: linear-gradient(135deg, #38b6ff, #6f7ff8);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight:700;
+  box-shadow: 0 8px 28px rgba(79,121,225,0.14);
+}
+
+/* table/card small utility styling reused */
+.card-glass .form-grid > div{
+  display:flex;
+  flex-direction:column;
+}
+
+/* small text muted */
+.text-muted{
+  color: var(--muted);
+}
+
+/* phone-friendly spacing */
+@media (max-width:560px){
+  .card-glass{ padding:18px; margin:12px; }
+  .form-actions{ flex-direction:column-reverse; align-items:stretch; gap:8px; }
+  .btn-save{ width:100%; }
+  .btn-cancel{ width:100%; }
+}
+
+/* small tweaks for select placeholder look */
+.form-select option[value=""] { color: #9aa6ad; }
+
+/* helper for max width utility used in JSX */
+.max-w-4xl{ max-width: 980px; margin: 0 auto; }
+
+/* subtle input icon spacing if you later add icons inside */
+.input-with-icon{ position:relative; }
+.input-with-icon .icon{ position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+
+/* END form.css */

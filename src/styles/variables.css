@@ -1,0 +1,15 @@
+:root{
+  --mint:#e9fbf6;
+  --mint-strong:#d8f7ee;
+  --bg:#f7fafb;
+  --card:#ffffff;
+  --muted:#9aa6ab;
+  --brand:#55a7ff;
+  --brand-2:#5b63ff;
+  --danger:#ff6b6b;
+  --shadow: 0 8px 30px rgba(34,60,80,0.06);
+  --radius:14px;
+  --radius-sm:8px;
+  --text:#223;
+  --glass:rgba(255,255,255,0.9);
+}

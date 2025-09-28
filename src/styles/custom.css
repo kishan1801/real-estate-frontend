@@ -1,0 +1,253 @@
+
+/* --- Theme variables --- */
+:root{
+  --bg: #eaf8f2;            /* light mint */
+  --card-bg: #ffffff;       /* white card */
+  --glass: rgba(255,255,255,0.75);
+  --muted: #64748b;
+  --accent: #7b61ff;        /* soft purple/blue */
+  --accent-2: #7ad3c8;      /* mint-teal accent */
+  --danger: #ef4444;
+  --success: #16a34a;
+  --shadow: 0 8px 24px rgba(16,24,40,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-width: 1100px;
+  --card-padding: 20px;
+  --text: #0f172a;
+  --muted-2: #94a3b8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial;
+}
+
+/* --- Page background & base --- */
+html,body,#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #f7fffb);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 0;
+}
+
+/* --- Utilities used in app (basic replacements for small set of bootstrap utilities) --- */
+.d-flex { display: flex !important; }
+.flex-1 { flex: 1 1 auto !important; }
+.align-items-center { align-items: center !important; }
+.align-middle { vertical-align: middle !important; }
+.justify-content-center { justify-content: center !important; }
+.justify-content-between { justify-content: space-between !important; }
+.min-vh-100 { min-height: 100vh !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-2 { margin-bottom: .5rem !important; }
+.mt-1 { margin-top: .25rem !important; }
+.mt-2 { margin-top: .5rem !important; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* simple row/column */
+.row { display:flex; flex-wrap:wrap; gap: 16px; }
+.col-md-6 { width: 100%; box-sizing: border-box; }
+@media (min-width: 768px) { .col-md-6 { width: calc(50% - 8px); } }
+
+/* container-ish */
+.max-w-4xl { max-width: calc(var(--max-width) - 200px); margin: 0 auto; }
+.max-w-3xl { max-width: 880px; margin: 0 auto; }
+
+/* --- Cards --- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+.card.p-4 { padding: 1.25rem; }
+
+/* glass-like panels used across app */
+.card-glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(11,20,30,0.04);
+  border: 1px solid rgba(124,127,255,0.06);
+}
+
+/* --- Forms --- */
+.form-label {
+  display:block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 13px;
+}
+.form-control, .form-select {
+  width: 100%;
+  height: 42px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.08);
+  background: #fff;
+  color: var(--text);
+  box-sizing: border-box;
+  font-size: 14px;
+  transition: box-shadow .12s, border-color .12s;
+  outline: none;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(123,97,255,0.08);
+}
+
+/* smaller inputs */
+input[type="file"].form-control { padding: 6px; height: auto; }
+
+/* --- Buttons --- */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  background: #fff;
+  color: var(--text);
+  transition: transform .04s ease, box-shadow .08s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-brand {
+  background: linear-gradient(90deg, var(--accent), #5ec7ff 90%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 20px rgba(123,97,255,0.12);
+}
+.btn-brand:hover { filter: brightness(.98); }
+
+.btn-outline-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(123,97,255,0.14);
+}
+.btn-outline-primary {
+  background: transparent;
+  color: var(--accent-2);
+  border: 1px solid rgba(122,211,200,0.14);
+}
+
+.btn-outline-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.12);
+}
+
+.btn-sm {
+  padding: 6px 8px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+/* --- Alerts --- */
+.alert { padding: 10px 12px; border-radius:8px; font-weight:600; }
+.alert-danger { background: rgba(239,68,68,0.06); color: var(--danger); border: 1px solid rgba(239,68,68,0.08); }
+
+/* --- Table styles used in dashboard --- */
+.table-responsive { width:100%; overflow:auto; }
+.table { width:100%; border-collapse: collapse; font-size: 14px; }
+.table thead { background: transparent; }
+.table th, .table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(15,23,42,0.06);
+}
+.table tr:hover td { background: linear-gradient(90deg, rgba(250,252,255,0.6), transparent); }
+.table-head th { color: var(--muted-2); font-weight: 700; font-size: 13px; }
+
+/* --- Thumb (image) --- */
+.thumb { width: 36px; height: 36px; border-radius: 6px; overflow:hidden; display:inline-block; }
+.thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+
+/* --- Small UI niceties --- */
+.fw-medium { font-weight: 600; }
+.text-muted { color: var(--muted-2); font-size: 13px; }
+.small { font-size: 12px; color: var(--muted); }
+
+/* --- Layout helpers --- */
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.93), rgba(255,255,255,0.85));
+  padding: 16px;
+  border-right: 1px solid rgba(15,23,42,0.03);
+  min-height: 100vh;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+}
+.main {
+  padding: 20px;
+  flex: 1;
+}
+
+/* --- Auth card styling specifically for your Login / Signup layout --- */
+.auth-outer {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:24px;
+}
+.auth-card {
+  width: 420px;
+  max-width: calc(100% - 40px);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--card-bg);
+  box-shadow: 0 14px 50px rgba(16,24,40,0.07);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+.auth-head {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+/* small helpers for form layout inside auth */
+.form-row { margin-bottom: 14px; }
+
+/* ensure link style */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* --- Responsive --- */
+@media (max-width: 720px) {
+  .sidebar { display: none; }
+  .max-w-4xl { padding: 12px; }
+  .card { padding: 12px; border-radius: 10px; }
+}
+
+/* --- tiny color-coded badges --- */
+.badge {
+  display:inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight:700;
+  font-size: 12px;
+}
+.bg-success { background: linear-gradient(90deg,#bbf7d0,#86efac); color: #064e3b; }
+.bg-primary { background: linear-gradient(90deg,#e9e6ff,#fff); color: #f8f9fa; }
+
+/* --- small image preview wrapper used in property form --- */
+.preview-grid { display:flex; gap:10px; flex-wrap:wrap; }
+
+/* --- final touch: subtle focus-visible --- */
+:focus { outline: none; }
+:focus-visible { box-shadow: 0 0 0 4px rgba(123,97,255,0.09); border-color: var(--accent); }

@@ -1,0 +1,33 @@
+/* src/styles/table.css */
+.table-head th { color: #3b5960; font-weight:700; padding:12px 18px; }
+
+.table-borderless { border: none; }
+
+/* custom scrollbar for table container */
+.table-responsive::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.table-responsive::-webkit-scrollbar-thumb {
+  background: rgba(12,40,46,0.08);
+  border-radius: 8px;
+}
+.table-responsive::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* small action icons area */
+.table .action-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  background: transparent;
+  border: 1px solid rgba(12,40,46,0.03);
+  color: var(--muted-2);
+}
+
+/* spacing for the "Actions" cell */
+.table td .btn { margin-right: 6px; }

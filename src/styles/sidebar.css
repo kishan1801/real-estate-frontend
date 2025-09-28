@@ -1,0 +1,78 @@
+/* src/styles/sidebar.css */
+
+.sidebar-custom {
+  width: 220px;
+  min-width: 220px;
+  background: var(--mint-panel);
+  border-right: 1px solid rgba(200,230,225,0.8);
+  display:flex;
+  flex-direction:column;
+  padding:22px;
+  box-sizing:border-box;
+  height:100vh;
+  position:sticky;
+  justify-content: center;
+  top:0;
+}
+
+ .custom-logo{
+  margin-top: 2.5rem ;
+  display: flex ;
+  justify-content: center;
+}
+
+.custom-sidebar-logo {
+  width:6rem;
+
+ 
+}
+
+/* brand title next to logo */
+.sidebar-custom h4 {
+  margin:0;
+  font-size:18px;
+  color:#0b3941;
+  margin-bottom:2px;
+}
+.sidebar-custom small { color: var(--muted); }
+
+/* nav links */
+.sidebar-custom .nav {
+  margin-top:18px;
+}
+.sidebar-custom .nav-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 10px;
+  color: #0d4147;
+  text-decoration:none;
+  border-radius:10px;
+  margin-bottom:6px;
+  font-weight:600;
+  transition:background .12s, color .12s;
+}
+.sidebar-custom .nav-link:hover{
+  background: rgba(255,255,255,0.6);
+  color: var(--brand);
+}
+
+/* icon placeholder next to text (if you add svgs) */
+.sidebar-custom .nav-link::before {
+  content: "";
+  display:inline-block;
+  width:20px;
+  height:20px;
+  background-image: none; /* you can add SVG via inline style or img */
+  background-size:cover;
+  opacity: .9;
+  border-radius:6px;
+}
+
+/* footer of sidebar */
+.sidebar-custom .mt-auto { padding-top:18px; color:var(--muted); font-size:13px; }
+
+/* collapsing on small screens */
+@media (max-width: 900px) {
+  .sidebar-custom { position: relative; width:100%; height:auto; min-width:0; padding:10px; }
+}

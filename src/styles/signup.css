@@ -1,0 +1,129 @@
+/* signup.css - page specific styles (imports variables from custom.css) */
+
+.auth-outer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px;
+  background: var(--bg); 
+  box-sizing: border-box;
+  flex-direction: column;
+}
+
+/* Card */
+.auth-card {
+  width: 420px;
+  max-width: calc(100% - 48px);
+  border-radius: 14px;
+  padding: 36px 40px;
+  background: var(--card-bg);
+  box-shadow: 0 18px 60px rgba(16,24,40,0.08);
+  border: 1px solid rgba(15,23,42,0.04);
+  text-align: center;
+}
+
+/* Heading */
+.auth-head {
+  font-size: 28px;
+  margin: 6px 0;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* subtitle */
+.auth-sub {
+  margin: 6px 0 20px 0;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+/* small spacing for rows */
+.auth-form .form-row {
+  margin-bottom: 14px;
+}
+
+/* Make inputs slightly taller and centered inside card */
+.auth-form .form-control {
+  height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+/* password wrapper: show eye button aligned right */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrapper .form-control {
+  padding-right: 84px; /* space for button on right */
+  flex: 1 1 auto;
+}
+
+/* simple eye button */
+.eye-btn {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  height: auto;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* make the main sign-up button full width and rounded */
+.actions {
+  margin-top: 6px;
+}
+.btn-full {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* Footer sign-in link under the card (centered) */
+.auth-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+.footer-link {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.footer-link:hover { text-decoration: underline; }
+
+/* error alert inside card (keeps small) */
+.alert {
+  margin-bottom: 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.signup-logo{
+  width: 6em;
+  height: auto;
+  object-fit: cover;
+}
+/* slight responsive */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 22px;
+    width: 100%;
+  }
+  .password-wrapper .form-control { padding-right: 68px; }
+}
