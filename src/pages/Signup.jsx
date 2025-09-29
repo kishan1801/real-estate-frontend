@@ -2,7 +2,7 @@ import React, { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { register } from "../services/auth";
 import { AuthContext } from "../contexts/AuthContext";
-import RealEstateLogo from "../assets/Re-logo.png";
+import RealEstateLogo from "../assets/RE-logo.png";
 import "../styles/signup.css";
 
 export default function Signup() {
